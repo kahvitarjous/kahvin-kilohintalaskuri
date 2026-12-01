@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Kilohintalaskuri — Kahvi Tarjous</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 26rem; margin: 2rem auto; padding: 0 1rem; }
+  label { display: block; margin-top: 1rem; }
+  input { width: 100%; padding: .5rem; font-size: 1rem; }
+  output { display: block; margin-top: 1.5rem; font-size: 1.4rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Kilohintalaskuri</h1>
+<p>Laske kahvipaketin kilohinta (€/kg), niin eri pakkauskokojen tarjoukset ovat vertailukelpoisia.</p>
+<label>Hinta (€) <input id="price" type="number" step="0.01" min="0" value="4.50"></label>
+<label>Paino (g) <input id="grams" type="number" step="1" min="1" value="500"></label>
+<output id="result"></output>
+<p><small>Tekijä: <a href="https://kahvitarjous.com/">Kahvi Tarjous</a> — suomalaiset kahvitarjoukset €/kg-vertailuna.</small></p>
+<script type="module">
+  import { kiloPrice } from './kilohintalaskuri.js';
+  const price = document.getElementById('price');
+  const grams = document.getElementById('grams');
+  const result = document.getElementById('result');
+  function update() {
+    try { result.textContent = 'Kilohinta: ' + kiloPrice(+price.value, +grams.value).toFixed(2).replace('.', ',') + ' €/kg'; }
+    catch { result.textContent = 'Tarkista syötteet.'; }
+  }
+  price.addEventListener('input', update);
+  grams.addEventListener('input', update);
+  update();
+</script>
+</body>
+</html>
