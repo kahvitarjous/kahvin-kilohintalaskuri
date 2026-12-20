@@ -1,0 +1,10 @@
+site_name: Kahvin kilohintalaskuri
+site_url: https://kahvin-kilohintalaskuri.readthedocs.io/
+docs_dir: docs
+nav:
+  - Kilohinta: index.md
+
+
+
+
+
