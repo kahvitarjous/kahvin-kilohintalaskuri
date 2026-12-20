@@ -1,0 +1,26 @@
+name: 'Kilohinta - price per kilo'
+description: 'Calculate price per kilo (EUR/kg) from a package price and weight. By Kahvitarjous.com - Finnish coffee price comparison.'
+author: 'Kahvi Tarjous'
+inputs:
+  price-eur:
+    description: 'Package price in euros'
+    required: true
+  grams:
+    description: 'Package weight in grams'
+    required: true
+outputs:
+  eur-per-kg:
+    description: 'Price per kilo in EUR/kg'
+    value: ${{ steps.calc.outputs.eur-per-kg }}
+runs:
+  using: 'composite'
+  steps:
+    - id: calc
+      shell: bash
+      run: |
+        result=$(awk "BEGIN { printf \"%.2f\", ${{ inputs.price-eur }} / (${{ inputs.grams }} / 1000) }")
+        echo "eur-per-kg=$result" >> "$GITHUB_OUTPUT"
+        echo "Price per kilo: $result EUR/kg"
+branding:
+  icon: 'coffee'
+  color: 'orange'
