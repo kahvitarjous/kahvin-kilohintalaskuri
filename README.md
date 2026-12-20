@@ -40,3 +40,18 @@ Or open `index.html` in a browser for a tiny demo calculator
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## GitHub Action
+
+Calculate price per kilo in a workflow:
+
+```yaml
+- uses: kahvitarjous/kahvin-kilohintalaskuri@v1.0.0
+  id: kilohinta
+  with:
+    price-eur: '4.50'
+    grams: '500'
+- run: echo "${{ steps.kilohinta.outputs.eur-per-kg }} EUR/kg"
+```
+
+Free web calculator: [kahvitarjous.com/kahvin-kilohinta](https://kahvitarjous.com/kahvin-kilohinta/)
